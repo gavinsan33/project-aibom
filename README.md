@@ -44,7 +44,7 @@ For a diagram of how the pieces fit together, see [How they fit together](https:
 | Repo | What it is |
 |------|------------|
 | [**aibom-webhook-service**](https://github.com/gavinsan33/aibom-webhook-service) | The admission webhook, watcher, and postprocess Job. This is where AIBOMs come from, and where you start. |
-| [**oc-aibom**](https://github.com/gavinsan33/oc-aibom) | `oc aibomrun`, a `kubectl`/`oc` plugin to list, filter, inspect, diff, and compare AIBOMs, and to verify their signatures. |
+| [**oc-aibomrun**](https://github.com/gavinsan33/oc-aibomrun) | `oc aibomrun`, a `kubectl`/`oc` plugin to list, filter, inspect, diff, and compare AIBOMs, and to verify their signatures. |
 | [**aibom-console-plugin**](https://github.com/gavinsan33/aibom-console-plugin) | An OpenShift web console plugin with list, detail, and compare views and telemetry charts. |
 
 ## Cloning
@@ -61,4 +61,4 @@ If you already cloned without it, run `git submodule update --init`. Each submod
 
 - To learn what the project does and how to install it, read the [documentation site](https://gavinsan33.github.io/project-aibom/).
 - To install, go to [aibom-webhook-service](https://github.com/gavinsan33/aibom-webhook-service) and follow its Getting Started guide.
-- To read AIBOMs you already have, install [oc-aibom](https://github.com/gavinsan33/oc-aibom) or deploy the [console plugin](https://github.com/gavinsan33/aibom-console-plugin).
+- To read AIBOMs you already have, install [oc-aibomrun](https://github.com/gavinsan33/oc-aibomrun) or deploy the [console plugin](https://github.com/gavinsan33/aibom-console-plugin).
