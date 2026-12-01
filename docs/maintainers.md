@@ -7,7 +7,7 @@ How this site is built, and what the project depends on outside its repositories
 | Repository | Role |
 |------------|------|
 | [`aibom-webhook-service`](https://github.com/gavinsan33/aibom-webhook-service) | Webhook, watcher, postprocess Job and the two Helm charts |
-| [`oc-aibom`](https://github.com/gavinsan33/oc-aibom) | The `oc aibomrun` CLI and its krew manifest |
+| [`oc-aibomrun`](https://github.com/gavinsan33/oc-aibomrun) | The `oc aibomrun` CLI and its krew manifest |
 | [`aibom-console-plugin`](https://github.com/gavinsan33/aibom-console-plugin) | The OpenShift console plugin and its Helm chart |
 | [`project-aibom`](https://github.com/gavinsan33/project-aibom) | This repo: the three above as submodules, plus the combined docs site |
 
@@ -45,10 +45,10 @@ Push a `vX.Y.Z` tag to `aibom-webhook-service` or `aibom-console-plugin`. The `r
 
 ## Releasing the CLI
 
-Push a tag matching `v*` to `oc-aibom`. The `release` workflow builds the archives with `make dist`, creates the GitHub release with checksums, then updates `plugins/aibomrun.yaml` (version and sha256 values) on `main`. The repo itself is the krew index:
+Push a tag matching `v*` to `oc-aibomrun`. The `release` workflow builds the archives with `make dist`, creates the GitHub release with checksums, then updates `plugins/aibomrun.yaml` (version and sha256 values) on `main`. The repo itself is the krew index:
 
 ```sh
-oc krew index add oc-aibom https://github.com/gavinsan33/oc-aibom.git
+oc krew index add oc-aibomrun https://github.com/gavinsan33/oc-aibomrun.git
 ```
 
 ## Handing the project over
@@ -59,5 +59,5 @@ Things that are tied to the current owner and need recreating or moving:
 - The Quay organization and its robot account.
 - The fork of `openshift-helm-charts/charts` used by `just catalog-submit`, and the `users` in each `catalog/**/OWNERS` file. The catalog only accepts submissions from those GitHub users, so add the new owner there before their first submission.
 - `MONOREPO_DISPATCH_TOKEN`, replaced by a token from the new owner. A GitHub App would avoid the personal expiry.
-- The `oc-aibom` release GitHub App and its two secrets.
+- The `oc-aibomrun` release GitHub App and its two secrets.
 - The Pages setting, which isn't in version control.
