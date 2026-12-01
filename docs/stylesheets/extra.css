@@ -216,63 +216,89 @@
   position: relative;
 }
 
-.md-typeset .mermaid-expand {
+.md-typeset .mermaid-tools {
   position: absolute;
   top: 0.25rem;
   right: 0.25rem;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.md-typeset .mermaid-tools button {
   display: flex;
   padding: 0.3rem;
   border-radius: 0.4rem;
   color: var(--md-default-fg-color--light);
   background-color: var(--md-default-bg-color);
-  opacity: 0;
   cursor: pointer;
   transition: opacity 125ms, color 125ms;
 }
 
-.md-typeset .mermaid-wrap:hover .mermaid-expand,
-.md-typeset .mermaid-expand:focus-visible,
-.md-typeset .mermaid-expanded .mermaid-expand {
-  opacity: 1;
-}
-
-.md-typeset .mermaid-expand:hover {
+.md-typeset .mermaid-tools button:hover {
   color: var(--md-accent-fg-color);
 }
 
-.md-typeset .mermaid-expand svg {
+.md-typeset .mermaid-tools svg {
   width: 1.2rem;
   height: 1.2rem;
   fill: currentColor;
+}
+
+/* In the page only the expand button shows, on hover or focus */
+.md-typeset .mermaid-wrap:not(.mermaid-expanded) .mermaid-zoom {
+  display: none;
+}
+
+.md-typeset .mermaid-wrap:not(.mermaid-expanded) .mermaid-expand {
+  opacity: 0;
+}
+
+.md-typeset .mermaid-wrap:hover .mermaid-expand,
+.md-typeset .mermaid-expand:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .md-typeset .mermaid-wrap:not(.mermaid-expanded) .mermaid-expand {
+    opacity: 1;
+  }
 }
 
 .md-typeset .mermaid-expanded {
   position: fixed;
   inset: 0;
   z-index: 10;
-  display: flex;
-  overflow: auto;
-  padding: 1.5rem;
+  overflow: hidden;
+  margin: 0;
   background-color: var(--md-default-bg-color);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 
-/* margin: auto centers it and still scrolls when it's larger than the window */
+.md-typeset .mermaid-expanded.mermaid-dragging {
+  cursor: grabbing;
+}
+
 .md-typeset .mermaid-expanded > .mermaid {
-  margin: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  transform-origin: 0 0;
 }
 
-.md-typeset .mermaid-expanded .mermaid-expand {
+.md-typeset .mermaid-expanded .mermaid-tools {
   position: fixed;
   top: 1rem;
   right: 1rem;
+  z-index: 1;
+}
+
+.md-typeset .mermaid-expanded .mermaid-tools button {
+  box-shadow: 0 0 0 1px var(--md-default-fg-color--lightest);
 }
 
 .mermaid-lock {
   overflow: hidden;
-}
-
-@media (hover: none) {
-  .md-typeset .mermaid-expand {
-    opacity: 1;
-  }
 }
