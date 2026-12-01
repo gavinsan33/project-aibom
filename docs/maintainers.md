@@ -6,7 +6,7 @@ How this site is built, and what the project depends on outside its repositories
 
 | Repository | Role |
 |------------|------|
-| [`aibom-webhook-service`](https://github.com/gavinsan33/aibom-webhook-service) | Webhook, watcher, postprocess Job and the two Helm charts |
+| [`aibom-operator`](https://github.com/gavinsan33/aibom-operator) | Webhook, watcher, postprocess Job, the OLM operator and bundle, and the two Helm charts |
 | [`oc-aibomrun`](https://github.com/gavinsan33/oc-aibomrun) | The `oc aibomrun` CLI and its krew manifest |
 | [`aibom-console-plugin`](https://github.com/gavinsan33/aibom-console-plugin) | The OpenShift console plugin and its Helm chart |
 | [`project-aibom`](https://github.com/gavinsan33/project-aibom) | This repo: the three above as submodules, plus the combined docs site |
@@ -35,13 +35,13 @@ Each source repo also builds its own docs standalone on pull requests, so a brok
 
 Everything is published under `quay.io/project-aibom`.
 
-- **Images:** `aibom-webhook-service`, `aibom-postprocess` and `aibom-discovery` from the webhook repo, and `aibom-console-plugin` from the plugin repo. Each repo's `images` workflow rebuilds them on every push to `main` as `:latest` and `:<short sha>`. These workflows replaced Quay build triggers, so any triggers left in the Quay UI are unused.
+- **Images:** `aibom-operator` (named `aibom-webhook-service` up to v1.2.0), `aibom-postprocess`, `aibom-discovery` and the OLM bundle `aibom-operator-bundle` from the operator repo, and `aibom-console-plugin` from the plugin repo. Each repo's `images` workflow rebuilds them on every push to `main` as `:latest` and `:<short sha>`. These workflows replaced Quay build triggers, so any triggers left in the Quay UI are unused.
 - **Charts:** `aibom-webhook` and `aibom-workload-namespace` from the webhook repo, and `aibom-console` from the plugin repo, as OCI artifacts. The `chart-publish` workflow pushes dev builds on pushes to `main` that touch chart paths, versioned `X.Y.<Z+1>-dev.<commits>.g<sha>` from the last tag, with images at `:latest`.
 - **Visibility:** the repositories must be public, or every installer needs pull credentials. Docs and install commands hard-code `quay.io/project-aibom`.
 
 ## Releasing the webhook and plugin
 
-Push a `vX.Y.Z` tag to `aibom-webhook-service` or `aibom-console-plugin`. The `release` workflow builds the images as `:X.Y.Z`, publishes the charts with `version` and `appVersion` set to `X.Y.Z`, and attaches the chart tarballs to a GitHub release. For the webhook it also attaches `aibom-webhook-X.Y.Z-catalog.tgz`, the chart without its CRDs, and `aibom-crds.yaml`. A release fails rather than overwrite an existing image tag or chart version. Then run `just catalog-submit` in each repo to open the OpenShift Helm catalog pull requests, as a GitHub user listed in that repo's `catalog/**/OWNERS`.
+Push a `vX.Y.Z` tag to `aibom-operator` or `aibom-console-plugin`. The `release` workflow builds the images as `:X.Y.Z`, publishes the charts with `version` and `appVersion` set to `X.Y.Z`, and attaches the chart tarballs to a GitHub release. For the webhook it also attaches `aibom-webhook-X.Y.Z-catalog.tgz`, the chart without its CRDs, and `aibom-crds.yaml`. A release fails rather than overwrite an existing image tag or chart version. Then run `just catalog-submit` in each repo to open the OpenShift Helm catalog pull requests, as a GitHub user listed in that repo's `catalog/**/OWNERS`.
 
 ## Releasing the CLI
 
