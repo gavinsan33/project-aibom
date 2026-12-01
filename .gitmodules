@@ -6,7 +6,7 @@
 	path = aibom-webhook-service
 	url = https://github.com/gavinsan33/aibom-webhook-service.git
 	branch = main
-[submodule "oc-aibom"]
+[submodule "oc-aibomrun"]
 	path = oc-aibomrun
 	url = https://github.com/gavinsan33/oc-aibomrun.git
 	branch = main
