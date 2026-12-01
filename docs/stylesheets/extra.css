@@ -210,3 +210,69 @@
 .md-tabs__link {
   font-size: 0.85rem;
 }
+
+/* Expandable Mermaid diagrams (javascripts/mermaid-expand.js) */
+.md-typeset .mermaid-wrap {
+  position: relative;
+}
+
+.md-typeset .mermaid-expand {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: flex;
+  padding: 0.3rem;
+  border-radius: 0.4rem;
+  color: var(--md-default-fg-color--light);
+  background-color: var(--md-default-bg-color);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 125ms, color 125ms;
+}
+
+.md-typeset .mermaid-wrap:hover .mermaid-expand,
+.md-typeset .mermaid-expand:focus-visible,
+.md-typeset .mermaid-expanded .mermaid-expand {
+  opacity: 1;
+}
+
+.md-typeset .mermaid-expand:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .mermaid-expand svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+
+.md-typeset .mermaid-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  overflow: auto;
+  padding: 1.5rem;
+  background-color: var(--md-default-bg-color);
+}
+
+/* margin: auto centers it and still scrolls when it's larger than the window */
+.md-typeset .mermaid-expanded > .mermaid {
+  margin: auto;
+}
+
+.md-typeset .mermaid-expanded .mermaid-expand {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+}
+
+.mermaid-lock {
+  overflow: hidden;
+}
+
+@media (hover: none) {
+  .md-typeset .mermaid-expand {
+    opacity: 1;
+  }
+}
