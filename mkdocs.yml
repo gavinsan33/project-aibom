@@ -56,6 +56,25 @@ exclude_docs: requirements.txt
 plugins:
   - search
   - monorepo
+  # The operator repo was aibom-webhook-service, and its docs lived under that
+  # path. GitHub Pages has no server-side redirects, so these pages send old
+  # links (in published charts, the Helm catalog, bookmarks) to the new path.
+  - redirects:
+      redirect_maps:
+        aibom-webhook-service/index.md: aibom-operator/index.md
+        aibom-webhook-service/CAPABILITIES.md: aibom-operator/CAPABILITIES.md
+        aibom-webhook-service/reference/auto-detection.md: aibom-operator/reference/auto-detection.md
+        aibom-webhook-service/reference/configuration.md: aibom-operator/reference/configuration.md
+        aibom-webhook-service/reference/cyclonedx-mapping.md: aibom-operator/reference/cyclonedx-mapping.md
+        aibom-webhook-service/reference/development.md: aibom-operator/reference/development.md
+        aibom-webhook-service/reference/schema.md: aibom-operator/reference/schema.md
+        aibom-webhook-service/reference/signing.md: aibom-operator/reference/signing.md
+        aibom-webhook-service/reference/upgrading.md: aibom-operator/reference/upgrading.md
+        aibom-webhook-service/user-guide/annotations.md: aibom-operator/user-guide/annotations.md
+        aibom-webhook-service/user-guide/argocd.md: aibom-operator/user-guide/argocd.md
+        aibom-webhook-service/user-guide/getting-started.md: aibom-operator/user-guide/getting-started.md
+        aibom-webhook-service/user-guide/olm.md: aibom-operator/user-guide/olm.md
+        aibom-webhook-service/user-guide/troubleshooting.md: aibom-operator/user-guide/troubleshooting.md
 
 markdown_extensions:
   - admonition
@@ -69,7 +88,7 @@ markdown_extensions:
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
   # Pull files in from a project instead of copying them, e.g.
-  #   --8<-- "aibom-webhook-service/examples/vllm-inference.yaml"
+  #   --8<-- "aibom-operator/examples/vllm-inference.yaml"
   - pymdownx.snippets:
       base_path: [.]
       check_paths: true
@@ -78,7 +97,7 @@ nav:
   - Home:
       - Overview: index.md
       - Related projects: related-projects.md
-  - Webhook: '!include ./aibom-webhook-service/mkdocs.yml'
+  - Operator: '!include ./aibom-operator/mkdocs.yml'
   - CLI: '!include ./oc-aibomrun/mkdocs.yml'
   - Console Plugin: '!include ./aibom-console-plugin/mkdocs.yml'
   - Maintainers: maintainers.md

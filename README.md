@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://gavinsan33.github.io/project-aibom/"><img src="https://img.shields.io/badge/docs-Project%20AIBOM-00897b?logo=materialformkdocs&logoColor=white" alt="Documentation"></a>
   <a href="https://github.com/gavinsan33/project-aibom/actions/workflows/docs.yml"><img src="https://img.shields.io/github/actions/workflow/status/gavinsan33/project-aibom/docs.yml?branch=main&label=docs%20build" alt="Docs build"></a>
-  <a href="https://gavinsan33.github.io/project-aibom/aibom-webhook-service/"><img src="https://img.shields.io/badge/Kubernetes-1.29%2B-3f51b5?logo=kubernetes&logoColor=white" alt="Kubernetes 1.29+"></a>
+  <a href="https://gavinsan33.github.io/project-aibom/aibom-operator/"><img src="https://img.shields.io/badge/Kubernetes-1.30%2B-3f51b5?logo=kubernetes&logoColor=white" alt="Kubernetes 1.30+"></a>
   <a href="https://github.com/gavinsan33/project-aibom/blob/main/LICENSE"><img src="https://img.shields.io/github/license/gavinsan33/project-aibom" alt="License"></a>
 </p>
 
@@ -43,7 +43,7 @@ For a diagram of how the pieces fit together, see [How they fit together](https:
 
 | Repo | What it is |
 |------|------------|
-| [**aibom-webhook-service**](https://github.com/gavinsan33/aibom-webhook-service) | The admission webhook, watcher, and postprocess Job. This is where AIBOMs come from, and where you start. |
+| [**aibom-operator**](https://github.com/gavinsan33/aibom-operator) | The admission webhook, watcher and postprocess Job, and the OLM operator that installs them. This is where AIBOMs come from, and where you start. |
 | [**oc-aibomrun**](https://github.com/gavinsan33/oc-aibomrun) | `oc aibomrun`, a `kubectl`/`oc` plugin to list, filter, inspect, diff, and compare AIBOMs, and to verify their signatures. |
 | [**aibom-console-plugin**](https://github.com/gavinsan33/aibom-console-plugin) | An OpenShift web console plugin with list, detail, and compare views and telemetry charts. |
 
@@ -60,5 +60,5 @@ If you already cloned without it, run `git submodule update --init`. Each submod
 ## Where to start
 
 - To learn what the project does and how to install it, read the [documentation site](https://gavinsan33.github.io/project-aibom/).
-- To install, go to [aibom-webhook-service](https://github.com/gavinsan33/aibom-webhook-service) and follow its Getting Started guide.
+- To install, go to [aibom-operator](https://github.com/gavinsan33/aibom-operator) and follow its Getting Started guide.
 - To read AIBOMs you already have, install [oc-aibomrun](https://github.com/gavinsan33/oc-aibomrun) or deploy the [console plugin](https://github.com/gavinsan33/aibom-console-plugin).
