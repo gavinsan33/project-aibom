@@ -25,9 +25,9 @@ Each source repo also builds its own docs standalone on pull requests, so a brok
 
 | What | Where | Used for | If it lapses |
 |------|-------|----------|--------------|
-| `MONOREPO_DISPATCH_TOKEN` | Secret in the webhook, plugin and CLI repos | A fine-grained personal access token with Contents read/write on this repo, so the source repos can trigger the sync | Syncs fall back to the nightly run. The token has an expiry and belongs to one person. |
+| `MONOREPO_DISPATCH_TOKEN` | Secret in the operator, plugin and CLI repos | A fine-grained personal access token with Contents read/write on this repo, so the source repos can trigger the sync | Syncs fall back to the nightly run. The token has an expiry and belongs to one person. |
 | GitHub Pages source | This repo's Settings, Pages | Must be set to "GitHub Actions" | The deploy job fails. |
-| `QUAY_ROBOT_USERNAME`, `QUAY_ROBOT_TOKEN` | Secrets in the webhook and plugin repos | A push-only Quay robot account that publishes the images and Helm charts. It needs push access to every image and chart repository below. | Image builds, chart publishing and releases fail. |
+| `QUAY_ROBOT_USERNAME`, `QUAY_ROBOT_TOKEN` | Secrets in the operator and plugin repos | A push-only Quay robot account that publishes the images and Helm charts. It needs push access to every image and chart repository below. | Image builds, chart publishing and releases fail. |
 | `RELEASE_APP_ID`, `RELEASE_APP_PRIVATE_KEY` | Secrets in the CLI repo | A GitHub App whose token the release workflow uses to push the krew manifest commit to `main` | CLI releases fail at the manifest step. |
 | Fork of [`redhat-openshift-ecosystem/community-operators-prod`](https://github.com/redhat-openshift-ecosystem/community-operators-prod) | The releaser's GitHub account | Operator releases are submitted to OperatorHub's Community Operators catalog as pull requests from it, with the files `just olm-submit` writes | The operator's new versions don't reach OperatorHub. |
 
@@ -36,10 +36,10 @@ Each source repo also builds its own docs standalone on pull requests, so a brok
 Everything is published under `quay.io/project-aibom`.
 
 - **Images:** `aibom-operator` (named `aibom-webhook-service` up to v1.2.0), `aibom-postprocess`, `aibom-discovery` and the OLM bundle `aibom-operator-bundle` from the operator repo, and `aibom-console-plugin` from the plugin repo. Each repo's `images` workflow rebuilds them on every push to `main` as `:latest` and `:<short sha>`. These workflows replaced Quay build triggers, so any triggers left in the Quay UI are unused.
-- **Charts:** `aibom-webhook` and `aibom-workload-namespace` from the webhook repo, and `aibom-console` from the plugin repo, as OCI artifacts. The `chart-publish` workflow pushes dev builds on pushes to `main` that touch chart paths, versioned `X.Y.<Z+1>-dev.<commits>.g<sha>` from the last tag, with images at `:latest`.
+- **Charts:** `aibom-webhook` and `aibom-workload-namespace` from the operator repo, and `aibom-console` from the plugin repo, as OCI artifacts. The `chart-publish` workflow pushes dev builds on pushes to `main` that touch chart paths, versioned `X.Y.<Z+1>-dev.<commits>.g<sha>` from the last tag, with images at `:latest`.
 - **Visibility:** the repositories must be public, or every installer needs pull credentials. Docs and install commands hard-code `quay.io/project-aibom`.
 
-## Releasing the webhook and plugin
+## Releasing the operator and plugin
 
 Push a `vX.Y.Z` tag to `aibom-operator` or `aibom-console-plugin`. The `release` workflow builds the images as `:X.Y.Z`, publishes the charts with `version` and `appVersion` set to `X.Y.Z`, and attaches the chart tarballs to a GitHub release. A release fails rather than overwrite an existing image tag or chart version.
 
