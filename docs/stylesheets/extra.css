@@ -302,3 +302,9 @@
 .mermaid-lock {
   overflow: hidden;
 }
+
+/* Screenshots in the install guide */
+.md-typeset img.screenshot {
+  border-radius: 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
