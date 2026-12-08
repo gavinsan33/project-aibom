@@ -318,3 +318,9 @@
   border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: 0.5rem;
 }
+
+.md-typeset .md-button {
+  border-radius: 0.5rem;
+  padding: 0.45em 1.2em;
+  margin: 0 0.4em 0.4em 0;
+}
