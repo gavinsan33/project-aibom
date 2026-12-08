@@ -11,7 +11,7 @@ set -euo pipefail
 
 # Must match the aibom-webhook helm release (webhook_namespace in
 # aibom-operator/justfile). Override with the env var of the same name.
-AIBOM_NAMESPACE="${AIBOM_NAMESPACE:-project-aibom}"
+AIBOM_NAMESPACE="${AIBOM_NAMESPACE:-aibom-operator}"
 # The webhook's namespace, workload namespace(s), and the console plugin's
 # namespace (aibom-console-plugin justfile default).
 DEVELOPER_NAMESPACES="${DEVELOPER_NAMESPACES:-$AIBOM_NAMESPACE project-gavin-test aibom-console-plugin}"
