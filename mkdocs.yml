@@ -98,6 +98,7 @@ nav:
   - Home:
       - Overview: index.md
       - Related projects: related-projects.md
+      - Presentation: presentation.md
   - Operator: '!include ./aibom-operator/mkdocs.yml'
   - CLI: '!include ./oc-aibomrun/mkdocs.yml'
   - Console Plugin: '!include ./aibom-console-plugin/mkdocs.yml'

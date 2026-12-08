@@ -308,3 +308,13 @@
   border-radius: 0.5rem;
   border: 1px solid var(--md-default-fg-color--lightest);
 }
+
+/* Embedded slide deck: a 16:9 slide plus the PDF viewer's toolbar, kept
+   short enough to fit the window below the header */
+.md-typeset iframe.slides {
+  width: 100%;
+  aspect-ratio: 16 / 9.6;
+  max-height: calc(100vh - 12rem);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+}
